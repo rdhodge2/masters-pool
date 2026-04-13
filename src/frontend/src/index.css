@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Fraunces", serif;
+    --font-body: "Lora", serif;
+    --font-mono: monospace;
+    --radius: 0.5rem;
+
+    /* Masters Tournament Palette — Light Mode */
+    /* Background: Ivory #FFFDF5 → oklch(0.995 0.003 88) */
+    --background: 0.995 0.003 88;
+    --foreground: 0.12 0 0;
+
+    /* Card: pure ivory, slight warmth */
+    --card: 0.99 0.004 85;
+    --card-foreground: 0.12 0 0;
+
+    --popover: 0.99 0.004 85;
+    --popover-foreground: 0.12 0 0;
+
+    /* Primary: Masters Green #006747 → oklch(0.38 0.12 155) */
+    --primary: 0.38 0.12 155;
+    --primary-foreground: 0.995 0.003 88;
+
+    /* Secondary: softer green wash */
+    --secondary: 0.92 0.025 145;
+    --secondary-foreground: 0.38 0.12 155;
+
+    /* Muted: warm ivory grey */
+    --muted: 0.94 0.006 88;
+    --muted-foreground: 0.52 0.01 88;
+
+    /* Accent: Masters Gold #C9A84C → oklch(0.70 0.12 67) */
+    --accent: 0.7 0.12 67;
+    --accent-foreground: 0.1 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.995 0.003 88;
+
+    /* Border: gentle warm grey */
+    --border: 0.88 0.008 85;
+    --input: 0.88 0.008 85;
+    --ring: 0.38 0.12 155;
+
+    /* Chart colors — 8 distinct team colors */
+    --chart-1: 0.38 0.12 155;
+    --chart-2: 0.7 0.12 67;
+    --chart-3: 0.55 0.22 25;
+    --chart-4: 0.52 0.16 275;
+    --chart-5: 0.58 0.18 200;
+    --chart-6: 0.62 0.2 40;
+    --chart-7: 0.5 0.17 320;
+    --chart-8: 0.45 0.14 170;
+
+    --sidebar: 0.38 0.12 155;
+    --sidebar-foreground: 0.995 0.003 88;
+    --sidebar-primary: 0.7 0.12 67;
+    --sidebar-primary-foreground: 0.1 0 0;
+    --sidebar-accent: 0.34 0.1 155;
+    --sidebar-accent-foreground: 0.995 0.003 88;
+    --sidebar-border: 0.33 0.09 155;
+    --sidebar-ring: 0.7 0.12 67;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .header-shimmer {
+    background: linear-gradient(
+      135deg,
+      oklch(0.7 0.12 67 / 0.12) 0%,
+      transparent 50%,
+      oklch(0.7 0.12 67 / 0.06) 100%
+    );
+  }
+
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Score colors — under par = red, even = near-black, over = medium grey */
+  .text-score-under {
+    color: oklch(0.5 0.2 25);
+  }
+
+  .text-score-even {
+    color: oklch(0.12 0 0);
+  }
+
+  .text-score-over {
+    color: oklch(0.52 0.01 88);
+  }
+
+  .score-badge-under {
+    background: oklch(0.5 0.2 25 / 0.12);
+    color: oklch(0.45 0.2 25);
+    border: 1px solid oklch(0.5 0.2 25 / 0.35);
+  }
+
+  .score-badge-even {
+    background: oklch(0.94 0.006 88 / 0.6);
+    color: oklch(0.12 0 0);
+    border: 1px solid oklch(0.88 0.008 85);
+  }
+
+  .score-badge-over {
+    background: oklch(0.94 0.006 88 / 0.4);
+    color: oklch(0.52 0.01 88);
+    border: 1px solid oklch(0.88 0.008 85);
+  }
+
+  .score-flash {
+    animation: score-flash 0.6s ease-out;
+  }
+
+  .fade-in {
+    animation: fade-in 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      oklch(0.995 0.003 88) 0%,
+      oklch(0.9 0.1 67) 40%,
+      oklch(0.995 0.003 88) 70%,
+      oklch(0.85 0.12 67) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .gold-divider {
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(0.7 0.12 67 / 0.5),
+      oklch(0.7 0.12 67),
+      oklch(0.7 0.12 67 / 0.5),
+      transparent
+    );
+  }
+
+  /* Performance chart area */
+  .chart-area-bg {
+    background: oklch(0.7 0.12 67 / 0.04);
+    border: 1px solid oklch(0.7 0.12 67 / 0.2);
+    border-radius: var(--radius);
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes score-flash {
+    0% {
+      background-color: oklch(0.7 0.12 67 / 0.25);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .score-flash {
+      animation: none;
+    }
+    .fade-in {
+      animation: none;
+    }
+    .shimmer-text {
+      animation: none;
+      -webkit-text-fill-color: oklch(0.9 0.1 67);
+    }
+  }
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/assets/fonts/Lora.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}

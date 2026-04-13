@@ -1,0 +1,31 @@
+type Team = 
+ record {
+   id: text;
+   ownerName: text;
+   picks: vec text;
+ };
+type RawLeaderboardResult = 
+ record {
+   rawJson: text;
+   source: text;
+ };
+type GolferEntry = 
+ record {
+   id: text;
+   lastUpdated: int;
+   name: text;
+   position: text;
+   roundScore: int;
+   score: int;
+   status: text;
+   thru: text;
+ };
+service : {
+  addTeam: (team: Team) -> ();
+  deleteTeam: (id: text) -> ();
+  getLeaderboard: () -> (vec GolferEntry) query;
+  getRawLeaderboard: () -> (RawLeaderboardResult);
+  getTeams: () -> (vec Team) query;
+  refreshLeaderboard: () -> ();
+  updateTeam: (team: Team) -> ();
+}

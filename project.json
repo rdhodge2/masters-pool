@@ -1,0 +1,28 @@
+{
+  "overview": "The Fellas Masters Pool is a premium Augusta-inspired Masters Golf Pool dashboard. It features a live leaderboard powered by the ESPN Golf API, ranked pool standings with best-4-of-6 scoring logic, and admin team management protected by Internet Identity authentication. Designed with a dark forest green, cream, and gold palette with serif typography and azalea motifs.",
+  "features": [
+    "Live Masters leaderboard with 60-second updates from ESPN Golf API",
+    "Animated top-5 ticker bar",
+    "Pool standings ranked by best-4-of-6 aggregate score",
+    "Missed-cut handling with +10 penalty",
+    "In the Money badge for teams holding the tournament leader",
+    "Prize breakdown banner",
+    "Admin team entry protected by Internet Identity",
+    "6-tier player selection dropdowns with one-per-tier validation",
+    "15 pre-seeded teams in localStorage",
+    "Augusta-inspired premium design with Playfair Display typography, forest green/cream/gold palette",
+    "Animated scorecard header with shimmer effect",
+    "Score color-coding (red under par, grey over par)"
+  ],
+  "category": "sports",
+  "tags": [
+    "golf",
+    "masters",
+    "pool",
+    "sports",
+    "leaderboard",
+    "fantasy",
+    "augusta"
+  ],
+  "last_updated": "2026-04-09T12:52:30.073Z"
+}

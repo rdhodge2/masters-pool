@@ -1,0 +1,409 @@
+// Version: 1.0.0
+type BitcoinAddress__152155775 = Text;
+type BitcoinBlockHash__197182610 = Blob;
+type BitcoinBlockHeader__924516230 = Blob;
+type BitcoinBlockHeight__229342360 = Nat32;
+type BitcoinGetBalanceArgs__631594266 =
+  {
+    address : BitcoinAddress__152155775;
+    min_confirmations : ?Nat32;
+    network : BitcoinNetwork__447165154
+  };
+type BitcoinGetBalanceResult__835795879 = Satoshi__165509958;
+type BitcoinGetBlockHeadersArgs__20359963 =
+  {
+    end_height : ?BitcoinBlockHeight__229342360;
+    network : BitcoinNetwork__447165154;
+    start_height : BitcoinBlockHeight__229342360
+  };
+type BitcoinGetBlockHeadersResult__785225454 =
+  {
+    block_headers : [BitcoinBlockHeader__924516230];
+    tip_height : BitcoinBlockHeight__229342360
+  };
+type BitcoinGetCurrentFeePercentilesArgs__221848243 =
+  {network : BitcoinNetwork__447165154};
+type BitcoinGetCurrentFeePercentilesResult__48648428 =
+  [MillisatoshiPerByte__753510791];
+type BitcoinGetUtxosArgs__482899829 =
+  {
+    address : BitcoinAddress__152155775;
+    filter : ?{#min_confirmations : Nat32; #page : Blob};
+    network : BitcoinNetwork__447165154
+  };
+type BitcoinGetUtxosResult__620157307 =
+  {
+    next_page : ?Blob;
+    tip_block_hash : BitcoinBlockHash__197182610;
+    tip_height : BitcoinBlockHeight__229342360;
+    utxos : [Utxo__640884847]
+  };
+type BitcoinNetwork__447165154 = {#mainnet; #regtest; #testnet};
+type BitcoinSendTransactionArgs__350320375 =
+  {network : BitcoinNetwork__447165154; transaction : Blob};
+type CanisterId__592728594 = Principal;
+type CanisterInfoArgs__97383347 =
+  {canister_id : CanisterId__592728594; num_requested_changes : ?Nat64};
+type CanisterInfoResult__168084155 =
+  {
+    controllers : [Principal];
+    module_hash : ?Blob;
+    recent_changes : [Change__860930343];
+    total_num_changes : Nat64
+  };
+type CanisterInstallMode__67512613 =
+  {
+    #install;
+    #reinstall;
+    #upgrade :
+      ?{
+         skip_pre_upgrade : ?Bool;
+         wasm_memory_persistence : ?{#keep; #replace}
+       }
+  };
+type CanisterLogRecord__753730803 =
+  {content : Blob; idx : Nat64; timestamp_nanos : Nat64};
+type CanisterSettings__750693937 =
+  {
+    compute_allocation : ?Nat;
+    controllers : ?[Principal];
+    freezing_threshold : ?Nat;
+    log_visibility : ?LogVisibility__173203932;
+    memory_allocation : ?Nat;
+    reserved_cycles_limit : ?Nat;
+    wasm_memory_limit : ?Nat;
+    wasm_memory_threshold : ?Nat
+  };
+type CanisterStatusArgs__501086798 = {canister_id : CanisterId__592728594};
+type CanisterStatusResult__953547726 =
+  {
+    cycles : Nat;
+    idle_cycles_burned_per_day : Nat;
+    memory_metrics :
+      {
+        canister_history_size : Nat;
+        custom_sections_size : Nat;
+        global_memory_size : Nat;
+        snapshots_size : Nat;
+        stable_memory_size : Nat;
+        wasm_binary_size : Nat;
+        wasm_chunk_store_size : Nat;
+        wasm_memory_size : Nat
+      };
+    memory_size : Nat;
+    module_hash : ?Blob;
+    query_stats :
+      {
+        num_calls_total : Nat;
+        num_instructions_total : Nat;
+        request_payload_bytes_total : Nat;
+        response_payload_bytes_total : Nat
+      };
+    reserved_cycles : Nat;
+    settings : DefiniteCanisterSettings__739570879;
+    status : {#running; #stopped; #stopping}
+  };
+type ChangeDetails__1007789014 =
+  {
+    #code_deployment :
+      {mode : {#install; #reinstall; #upgrade}; module_hash : Blob};
+    #code_uninstall;
+    #controllers_change : {controllers : [Principal]};
+    #creation : {controllers : [Principal]};
+    #load_snapshot :
+      {
+        canister_version : Nat64;
+        snapshot_id : SnapshotId__646711823;
+        taken_at_timestamp : Nat64
+      }
+  };
+type ChangeOrigin__84706918 =
+  {
+    #from_canister : {canister_id : Principal; canister_version : ?Nat64};
+    #from_user : {user_id : Principal}
+  };
+type Change__860930343 =
+  {
+    canister_version : Nat64;
+    details : ChangeDetails__1007789014;
+    origin : ChangeOrigin__84706918;
+    timestamp_nanos : Nat64
+  };
+type ChunkHash__349350255 = {hash : Blob};
+type ClearChunkStoreArgs__774552495 = {canister_id : CanisterId__592728594};
+type CreateCanisterArgs__706656589 =
+  {sender_canister_version : ?Nat64; settings : ?CanisterSettings__750693937};
+type CreateCanisterResult__769375708 = {canister_id : CanisterId__592728594};
+type DefiniteCanisterSettings__739570879 =
+  {
+    compute_allocation : Nat;
+    controllers : [Principal];
+    freezing_threshold : Nat;
+    log_visibility : LogVisibility__173203932;
+    memory_allocation : Nat;
+    reserved_cycles_limit : Nat;
+    wasm_memory_limit : Nat;
+    wasm_memory_threshold : Nat
+  };
+type DeleteCanisterArgs__1062239465 = {canister_id : CanisterId__592728594};
+type DeleteCanisterSnapshotArgs__742479711 =
+  {canister_id : CanisterId__592728594; snapshot_id : SnapshotId__646711823};
+type DepositCyclesArgs__960180280 = {canister_id : CanisterId__592728594};
+type EcdsaCurve__500035412 = {#secp256k1};
+type EcdsaPublicKeyArgs__129658374 =
+  {
+    canister_id : ?CanisterId__592728594;
+    derivation_path : [Blob];
+    key_id : {curve : EcdsaCurve__500035412; name : Text}
+  };
+type EcdsaPublicKeyResult__76509453 = {chain_code : Blob; public_key : Blob};
+type FetchCanisterLogsArgs__685254346 = {canister_id : CanisterId__592728594};
+type FetchCanisterLogsResult__786472389 =
+  {canister_log_records : [CanisterLogRecord__753730803]};
+type HttpHeader__417473908 = {name : Text; value : Text};
+type HttpRequestArgs__495586403 =
+  {
+    body : ?Blob;
+    headers : [HttpHeader__417473908];
+    is_replicated : ?Bool;
+    max_response_bytes : ?Nat64;
+    method : {#get; #head; #post};
+    transform : ?Transform__219018436;
+    url : Text
+  };
+type HttpRequestResult__544051791 =
+  {body : Blob; headers : [HttpHeader__417473908]; status : Nat};
+type InstallChunkedCodeArgs__860544075 =
+  {
+    arg : Blob;
+    chunk_hashes_list : [ChunkHash__349350255];
+    mode : CanisterInstallMode__67512613;
+    sender_canister_version : ?Nat64;
+    store_canister : ?CanisterId__592728594;
+    target_canister : CanisterId__592728594;
+    wasm_module_hash : Blob
+  };
+type InstallCodeArgs__170824569 =
+  {
+    arg : Blob;
+    canister_id : CanisterId__592728594;
+    mode : CanisterInstallMode__67512613;
+    sender_canister_version : ?Nat64;
+    wasm_module : WasmModule__161683347
+  };
+type ListCanisterSnapshotsArgs__187215922 =
+  {canister_id : CanisterId__592728594};
+type ListCanisterSnapshotsResult__330355542 = [Snapshot__716427205];
+type LoadCanisterSnapshotArgs__1039482003 =
+  {
+    canister_id : CanisterId__592728594;
+    sender_canister_version : ?Nat64;
+    snapshot_id : SnapshotId__646711823
+  };
+type LogVisibility__173203932 =
+  {#allowed_viewers : [Principal]; #controllers; #public_};
+type MillisatoshiPerByte__753510791 = Nat64;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NodeMetricsHistoryArgs__943536226 =
+  {start_at_timestamp_nanos : Nat64; subnet_id : Principal};
+type NodeMetricsHistoryResult__1037873187 =
+  [{node_metrics : [NodeMetrics__519384728]; timestamp_nanos : Nat64}];
+type NodeMetrics__519384728 =
+  {
+    node_id : Principal;
+    num_block_failures_total : Nat64;
+    num_blocks_proposed_total : Nat64
+  };
+type Outpoint__70438277 = {txid : Blob; vout : Nat32};
+type ProvisionalCreateCanisterWithCyclesArgs__826892985 =
+  {
+    amount : ?Nat;
+    sender_canister_version : ?Nat64;
+    settings : ?CanisterSettings__750693937;
+    specified_id : ?CanisterId__592728594
+  };
+type ProvisionalCreateCanisterWithCyclesResult__191186120 =
+  {canister_id : CanisterId__592728594};
+type ProvisionalTopUpCanisterArgs__179958869 =
+  {amount : Nat; canister_id : CanisterId__592728594};
+type RawCache__249499797 = {fetchedAt : Int; rawJson : Text; source : Text};
+type RawRandResult__75592391 = Blob;
+type Satoshi__165509958 = Nat64;
+type SchnorrAlgorithm__980447329 = {#bip340secp256k1; #ed25519};
+type SchnorrAux__879392257 = {#bip341 : {merkle_root_hash : Blob}};
+type SchnorrPublicKeyArgs__290956679 =
+  {
+    canister_id : ?CanisterId__592728594;
+    derivation_path : [Blob];
+    key_id : {algorithm : SchnorrAlgorithm__980447329; name : Text}
+  };
+type SchnorrPublicKeyResult__305452569 =
+  {chain_code : Blob; public_key : Blob};
+type SignWithEcdsaArgs__877902308 =
+  {
+    derivation_path : [Blob];
+    key_id : {curve : EcdsaCurve__500035412; name : Text};
+    message_hash : Blob
+  };
+type SignWithEcdsaResult__616890308 = {signature : Blob};
+type SignWithSchnorrArgs__293240874 =
+  {
+    aux : ?SchnorrAux__879392257;
+    derivation_path : [Blob];
+    key_id : {algorithm : SchnorrAlgorithm__980447329; name : Text};
+    message : Blob
+  };
+type SignWithSchnorrResult__501174679 = {signature : Blob};
+type SnapshotId__646711823 = Blob;
+type Snapshot__716427205 =
+  {
+    id : SnapshotId__646711823;
+    taken_at_timestamp : Nat64;
+    total_size : Nat64
+  };
+type StartCanisterArgs__693507774 = {canister_id : CanisterId__592728594};
+type StopCanisterArgs__966856821 = {canister_id : CanisterId__592728594};
+type StoredChunksArgs__257377313 = {canister_id : CanisterId__592728594};
+type StoredChunksResult__606622375 = [ChunkHash__349350255];
+type SubnetInfoArgs__934783744 = {subnet_id : Principal};
+type SubnetInfoResult__891594122 = {replica_version : Text};
+type TakeCanisterSnapshotArgs__956371534 =
+  {
+    canister_id : CanisterId__592728594;
+    replace_snapshot : ?SnapshotId__646711823
+  };
+type TakeCanisterSnapshotResult__792180909 = Snapshot__716427205;
+type Team__802778917 = {id : Text; ownerName : Text; picks : [Text]};
+type TransformArg__491340194 =
+  {context : Blob; response : HttpRequestResult__544051791};
+type TransformFunction__920634540 =
+  shared query TransformArg__491340194 -> async HttpRequestResult__544051791;
+type Transform__219018436 =
+  {context : Blob; function : TransformFunction__920634540};
+type UninstallCodeArgs__898804513 =
+  {canister_id : CanisterId__592728594; sender_canister_version : ?Nat64};
+type UpdateSettingsArgs__365647953 =
+  {
+    canister_id : Principal;
+    sender_canister_version : ?Nat64;
+    settings : CanisterSettings__750693937
+  };
+type UploadChunkArgs__93599188 = {canister_id : Principal; chunk : Blob};
+type UploadChunkResult__926787604 = ChunkHash__349350255;
+type Utxo__640884847 =
+  {height : Nat32; outpoint : Outpoint__70438277; value : Satoshi__165509958};
+type VetkdCurve__51462015 = {#bls12_381_g2};
+type VetkdDeriveKeyArgs__898513125 =
+  {
+    context : Blob;
+    input : Blob;
+    key_id : {curve : VetkdCurve__51462015; name : Text};
+    transport_public_key : Blob
+  };
+type VetkdDeriveKeyResult__1014225300 = {encrypted_key : Blob};
+type VetkdPublicKeyArgs__418001332 =
+  {
+    canister_id : ?CanisterId__592728594;
+    context : Blob;
+    key_id : {curve : VetkdCurve__51462015; name : Text}
+  };
+type VetkdPublicKeyResult__574954056 = {public_key : Blob};
+type WasmModule__161683347 = Blob;
+actor {
+  stable MASTERS_URL : Text;
+  stable ic :
+    actor {
+      bitcoin_get_balance :
+        shared BitcoinGetBalanceArgs__631594266 ->
+          async BitcoinGetBalanceResult__835795879;
+      bitcoin_get_block_headers :
+        shared BitcoinGetBlockHeadersArgs__20359963 ->
+          async BitcoinGetBlockHeadersResult__785225454;
+      bitcoin_get_current_fee_percentiles :
+        shared BitcoinGetCurrentFeePercentilesArgs__221848243 ->
+          async BitcoinGetCurrentFeePercentilesResult__48648428;
+      bitcoin_get_utxos :
+        shared BitcoinGetUtxosArgs__482899829 ->
+          async BitcoinGetUtxosResult__620157307;
+      bitcoin_send_transaction :
+        shared BitcoinSendTransactionArgs__350320375 -> async ();
+      canister_info :
+        shared CanisterInfoArgs__97383347 ->
+          async CanisterInfoResult__168084155;
+      canister_status :
+        shared CanisterStatusArgs__501086798 ->
+          async CanisterStatusResult__953547726;
+      clear_chunk_store : shared ClearChunkStoreArgs__774552495 -> async ();
+      create_canister :
+        shared CreateCanisterArgs__706656589 ->
+          async CreateCanisterResult__769375708;
+      delete_canister : shared DeleteCanisterArgs__1062239465 -> async ();
+      delete_canister_snapshot :
+        shared DeleteCanisterSnapshotArgs__742479711 -> async ();
+      deposit_cycles : shared DepositCyclesArgs__960180280 -> async ();
+      ecdsa_public_key :
+        shared EcdsaPublicKeyArgs__129658374 ->
+          async EcdsaPublicKeyResult__76509453;
+      fetch_canister_logs :
+        shared query FetchCanisterLogsArgs__685254346 ->
+          async FetchCanisterLogsResult__786472389;
+      http_request :
+        shared HttpRequestArgs__495586403 ->
+          async HttpRequestResult__544051791;
+      install_chunked_code :
+        shared InstallChunkedCodeArgs__860544075 -> async ();
+      install_code : shared InstallCodeArgs__170824569 -> async ();
+      list_canister_snapshots :
+        shared ListCanisterSnapshotsArgs__187215922 ->
+          async ListCanisterSnapshotsResult__330355542;
+      load_canister_snapshot :
+        shared LoadCanisterSnapshotArgs__1039482003 -> async ();
+      node_metrics_history :
+        shared NodeMetricsHistoryArgs__943536226 ->
+          async NodeMetricsHistoryResult__1037873187;
+      provisional_create_canister_with_cycles :
+        shared ProvisionalCreateCanisterWithCyclesArgs__826892985 ->
+          async ProvisionalCreateCanisterWithCyclesResult__191186120;
+      provisional_top_up_canister :
+        shared ProvisionalTopUpCanisterArgs__179958869 -> async ();
+      raw_rand : shared () -> async RawRandResult__75592391;
+      schnorr_public_key :
+        shared SchnorrPublicKeyArgs__290956679 ->
+          async SchnorrPublicKeyResult__305452569;
+      sign_with_ecdsa :
+        shared SignWithEcdsaArgs__877902308 ->
+          async SignWithEcdsaResult__616890308;
+      sign_with_schnorr :
+        shared SignWithSchnorrArgs__293240874 ->
+          async SignWithSchnorrResult__501174679;
+      start_canister : shared StartCanisterArgs__693507774 -> async ();
+      stop_canister : shared StopCanisterArgs__966856821 -> async ();
+      stored_chunks :
+        shared StoredChunksArgs__257377313 ->
+          async StoredChunksResult__606622375;
+      subnet_info :
+        shared SubnetInfoArgs__934783744 -> async SubnetInfoResult__891594122;
+      take_canister_snapshot :
+        shared TakeCanisterSnapshotArgs__956371534 ->
+          async TakeCanisterSnapshotResult__792180909;
+      uninstall_code : shared UninstallCodeArgs__898804513 -> async ();
+      update_settings : shared UpdateSettingsArgs__365647953 -> async ();
+      upload_chunk :
+        shared UploadChunkArgs__93599188 ->
+          async UploadChunkResult__926787604;
+      vetkd_derive_key :
+        shared VetkdDeriveKeyArgs__898513125 ->
+          async VetkdDeriveKeyResult__1014225300;
+      vetkd_public_key :
+        shared VetkdPublicKeyArgs__418001332 ->
+          async VetkdPublicKeyResult__574954056
+    };
+  stable var rawCache : ?RawCache__249499797;
+  stable var teams :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Team__802778917]];
+      var elementIndex : Nat__490723111
+    }
+};
